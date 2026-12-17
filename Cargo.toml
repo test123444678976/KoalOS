@@ -1,0 +1,17 @@
+[package]
+name = "koalos"
+version = "2.0.0"
+edition = "2021"
+
+[dependencies]
+linked_list_allocator = "0.10.5"
+spin = "0.9.8"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "s"
+codegen-units = 1

@@ -1,0 +1,10 @@
+arm_64bit=1
+enable_uart=1
+core_freq=500
+core_freq_min=500
+hdmi_force_hotplug=1
+hdmi_group=2
+hdmi_mode=85
+disable_overscan=1
+gpu_mem=128
+dtparam=audio=on

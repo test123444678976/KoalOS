@@ -1,0 +1,39 @@
+name: Build KoalOS Ultimate (Raspberry Pi 4B)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust Toolchain ARM64
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-none
+          components: llvm-tools-preview
+
+      - name: Instalar cargo-binutils
+        run: cargo install cargo-binutils
+
+      - name: Compilar KoalOS Ultimate e gerar kernel8.img
+        run: |
+          cargo rustc --release -- -C link-arg=-Tlink.ld
+          rust-objcopy --strip-all -O binary target/aarch64-unknown-none/release/koalos kernel8.img
+          ls -lh kernel8.img
+
+      - name: Publicar Artifact para MicroSD
+        uses: actions/upload-artifact@v4
+        with:
+          name: KoalOS-Ultimate-RPi4B
+          path: |
+            kernel8.img
+            config.txt
